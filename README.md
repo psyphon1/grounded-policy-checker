@@ -29,6 +29,23 @@ Try `examples/supported.txt` and `examples/unsupported.txt` with the same
 policy. Output is a JSON array containing each claim, its verdict and the
 policy passage used for the verdict when available.
 
+## Example responses
+
+These terminal-style images show the actual CLI output from local runs.
+The JSON is also available by running the commands above.
+
+### Supported
+
+![Supported response](docs/screenshots/supported.png)
+
+### Unsupported
+
+![Unsupported response](docs/screenshots/unsupported.png)
+
+### Mixed
+
+![Mixed response](docs/screenshots/mixed.png)
+
 ## How it works
 
 ```text

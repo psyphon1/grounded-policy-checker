@@ -69,6 +69,26 @@ The sentences are related, but their relationship needs a separate check.
 I used Python dataclasses and JSON for results to keep the result format
 simple. The models run locally without a paid API.
 
+### Why combine retrieval and NLI?
+
+The two stages answer different questions. Retrieval asks which policy
+sentence is most relevant. NLI asks whether that sentence supports,
+contradicts or leaves the claim unanswered.
+
+For example, suppose the policy says “Returns are allowed only within 30
+days” and the answer says “Returns are allowed within 60 days.” The sentences
+are closely related, so retrieval should find the policy sentence. NLI then
+has the opportunity to identify the conflict. A high similarity score alone
+cannot establish support.
+
+I chose this design to allow some variation in wording while keeping the
+evidence visible in the output. Retrieval can also reduce the number of NLI
+comparisons as policies grow. The trade-off is two model downloads, more
+runtime dependencies and the possibility of missing the right evidence.
+For short policies, direct NLI or simple rules may be sufficient. I would
+compare those approaches on a larger labeled set before claiming the hybrid
+is more accurate or faster.
+
 I split the answer into sentences and added rules for common coordinated
 clauses. For example, “Refunds go to the original card and arrive within
 24 hours” becomes two claims. “Customers can return shoes and jackets”

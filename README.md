@@ -3,6 +3,25 @@
 Check which statements in a support answer are supported by a policy. The
 reference is the only source of truth for this check.
 
+## What did you build?
+
+I built a Python CLI that checks an AI answer against a reference policy. It
+extracts sentence and clause claims, uses MiniLM to find related policy text,
+and uses DeBERTa natural language inference to classify the relationship.
+The JSON response includes each claim, its verdict and evidence when available.
+The project runs locally without a paid API and includes examples and tests.
+
+## What would you change with more time?
+
+My first priority would be a larger, manually labeled evaluation set. I would
+include paraphrases, changed deadlines, negation, exceptions and invented
+details. I would measure how often the checker incorrectly marks an unsupported
+claim as supported.
+
+I would use those results to compare word matching, direct NLI and the hybrid
+on the same cases. I would then improve claim extraction and retrieval of
+surrounding policy restrictions where the evaluation shows failures.
+
 ## Run
 
 Use Python 3.11. From this directory, create an environment and install the

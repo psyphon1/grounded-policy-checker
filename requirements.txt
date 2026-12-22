@@ -1,0 +1,4 @@
+sentence-transformers==3.4.1
+transformers==4.48.3
+sentencepiece==0.2.0
+torch==2.5.1
